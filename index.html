@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V旅拍 - 随手记录旅途美好瞬间</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {            theme: {                extend: {                    colors: {                        primary: '#1677ff',                        travel: '#4fc3f7',                    },                    fontFamily: {                        sans: ['Inter', 'system-ui', 'sans-serif'],                    },                }            }        }    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {            .text-shadow {                text-shadow: 0 2px 4px rgba(0,0,0,0.15);            }            .btn-shadow {                box-shadow: 0 4px 14px rgba(22, 119, 255, 0.35);            }            .carousel-item {                display: none;            }            .carousel-item.active {                display: block;            }            .carousel-dot {                transition: all 0.3s ease;            }            .carousel-dot.active {                @apply bg-primary w-6;            }        }    </style>
+</head>
+<body class="bg-gray-50 font-sans overflow-x-hidden">
+    <!-- 头部横幅 -->
+    <header class="bg-gradient-to-r from-primary to-travel text-white py-16 md:py-24 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-shadow mb-6">
+                V旅拍
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] opacity-95 max-w-2xl mx-auto mb-10">
+                旅途不仅仅是看风景，华服｜美食｜盛颜｜悦礼，这里一切皆妙不可言！
+            </p>
+            <a href="#download" class="inline-block bg-white text-primary font-semibold px-8 py-4 rounded-full text-lg btn-shadow hover:bg-blue-50 transition-all duration-300">
+                <i class="fa fa-download mr-2"></i>立即下载
+            </a>
+        </div>
+    </header>
+
+    <!-- 产品截图轮播模块 -->
+    <section class="py-16 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">记忆随影而行</h2>
+            <div class="relative overflow-hidden rounded-2xl shadow-lg" style="aspect-ratio: 16/9;">
+                <!-- 轮播图片 可自行替换图片链接 -->
+                <div class="carousel-item active">
+                    <img src="https://wlp-1318349179.cos.ap-shanghai.myqcloud.com/6f0b4210-93f7-11f1-b11d-7bdff85034b7.jpeg" alt="V旅拍风景拍摄" class="w-full h-full object-cover">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://wlp-1318349179.cos.ap-shanghai.myqcloud.com/b36ede00-7d5e-11ef-bf9b-7dcd385b803c.jpeg" alt="V旅拍滤镜特效" class="w-full h-full object-cover">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://wlp-1318349179.cos.ap-shanghai.myqcloud.com/5fa76850-dcdb-11ef-aa93-ab2ef6aefc3c.jpeg" alt="V旅拍视频剪辑" class="w-full h-full object-cover">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://wlp-1318349179.cos.ap-shanghai.myqcloud.com/fd21eb50-4ae9-11f1-8be1-7dacd65c9364.jpeg" alt="V旅拍行程记录" class="w-full h-full object-cover">
+                </div>
+
+                <!-- 左右切换按钮 -->
+                <button id="prevBtn" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/60 hover:bg-white text-primary flex items-center justify-center transition">
+                    <i class="fa fa-chevron-left"></i>
+                </button>
+                <button id="nextBtn" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/60 hover:bg-white text-primary flex items-center justify-center transition">
+                    <i class="fa fa-chevron-right"></i>
+                </button>
+            </div>
+            <!-- 轮播指示器 -->
+            <div class="flex justify-center gap-2 mt-6">
+                <span class="carousel-dot active h-2 rounded-full bg-primary inline-block"></span>
+                <span class="carousel-dot h-2 w-3 rounded-full bg-gray-300 inline-block"></span>
+                <span class="carousel-dot h-2 w-3 rounded-full bg-gray-300 inline-block"></span>
+                <span class="carousel-dot h-2 w-3 rounded-full bg-gray-300 inline-block"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP专属增值服务 -->
+    <section class="py-16 px-6 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">VIP专享增值服务</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-camera text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">精选模式</h3>
+                    <p class="text-gray-600">剧情同款，真实vlog，户外运动，嬉水游泳，闺蜜打卡，公路竞技，婚庆派对，宠物故事，一站式轻松制作旅行大片。</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-magic text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">妆造服美</h3>
+                    <p class="text-gray-600">1000件+服装道具，200位+化妆师，匹配V旅拍专属宝藏场地可在24～48小时内预约上门。</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-map-marker text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">宝藏场地</h3>
+                    <p class="text-gray-600">专属场地，均可独享VIP拍摄点位，配套品牌漂亮餐，同等价格满满情绪价值。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载区域（含二维码扫码下载） -->
+    <section id="download" class="bg-gradient-to-r from-primary to-travel py-16 px-6 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="md:flex items-center justify-between gap-10 text-center md:text-left">
+                <div class="md:flex-1 mb-10 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-6">立即下载 V旅拍 APP / H5</h2>
+                    <p class="opacity-95 mb-8 text-lg">支持安卓 / 苹果 / H5端，微信扫码极速下载，免费使用全部基础功能</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-5">
+                        <a href="https://www.pgyer.com/V-trip-shoot" target="_blank" class="bg-white text-primary font-medium px-7 py-3 rounded-lg hover:bg-blue-50 transition btn-shadow">
+                            <i class="fa fa-android mr-2"></i>安卓下载
+                        </a>
+                        <a href="https://m.3see2.net/" target="_blank" class="bg-white text-primary font-medium px-7 py-3 rounded-lg hover:bg-blue-50 transition btn-shadow">
+                            <i class="fa fa-apple mr-2"></i>iOS下载
+                        </a>
+                        <a href="https://m.3see2.net/#/" target="_blank" class="bg-white text-primary font-medium px-7 py-3 rounded-lg hover:bg-blue-50 transition btn-shadow">
+                            <i class="fa fa-desktop mr-2"></i>H5端下载
+                        </a>
+                    </div>
+                </div>
+                <!-- 二维码下载模块 -->
+                <div class="bg-white p-4 rounded-xl shadow-lg inline-block">
+                    <div class="w-36 h-36 bg-gray-100 flex items-center justify-center rounded-lg">
+                        <img src="https://wlp-1318349179.cos.ap-shanghai.myqcloud.com/24a74100-965a-11f1-8e59-3b0f32405b73.png" alt="微信扫码下载" class="w-full h-full object-contain rounded-lg">
+                    </div>
+                    <p class="text-gray-700 text-sm mt-3 text-center font-medium">微信扫码 快速下载</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系客服 -->
+    <section class="py-16 px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">使用问题 & 功能咨询</h2>
+            <p class="text-gray-600 mb-8">专业客服在线解答下载、安装、功能使用、会员相关问题</p>
+            <a href="https://m.3see2.net/#/pageSub/login/login" class="inline-block border-2 border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition duration-300">
+                <i class="fa fa-comments mr-2"></i>联系在线客服
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-gray-400 py-10 px-6 text-center text-sm">
+        <p>© 2026 V旅拍 版权所有 专注旅行拍摄</p>
+        <p class="mt-2">本APP仅供个人旅行娱乐使用，严禁违规商用</p>
+    </footer>
+
+    <!-- 轮播JS代码 -->
+    <script>
+        const items = document.querySelectorAll('.carousel-item');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        // 切换轮播
+        function switchCarousel(index) {
+            items.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // 下一张
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % items.length;
+            switchCarousel(currentIndex);
+        }
+
+        // 上一张
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            switchCarousel(currentIndex);
+        }
+
+        // 按钮事件
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // 点击指示器切换
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                switchCarousel(currentIndex);
+            });
+        });
+
+        // 自动轮播
+        let timer = setInterval(nextSlide, 2500);
+        // 悬停暂停轮播
+        document.querySelector('.carousel-item').parentElement.addEventListener('mouseenter', () => clearInterval(timer));
+        document.querySelector('.carousel-item').parentElement.addEventListener('mouseleave', () => timer = setInterval(nextSlide, 2500));
+    </script>
+</body>
+</html>
